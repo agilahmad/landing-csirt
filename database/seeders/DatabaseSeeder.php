@@ -2,18 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use App\Enums\EvidenceStat;
-use App\Enums\IncidentType;
-use App\Enums\RepairedStat;
-use App\Enums\Severity;
-use App\Enums\TypeTest;
-use App\Models\Application;
-use App\Models\Incident;
-use App\Models\Pentest;
-use App\Models\Vulnerability;
-use App\Models\User;
 use App\Models\News;
+use App\Models\PedomanTeknis;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -25,52 +17,18 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $admin = User::create([
-            'name'     => 'Administrator',
-            'email'    => 'admin@security.local',
+            'name'     => 'Admin Landing Page',
+            'email'    => 'landing@panel.com',
             'password' => Hash::make('password'),
             'role'     => 'admin',
         ]);
 
-        $user1 = User::create([
-            'name'     => 'Budi Santoso',
-            'email'    => 'budi@security.local',
-            'password' => Hash::make('password'),
-            'role'     => 'user',
-        ]);
-
-        $user2 = User::create([
-            'name'     => 'Siti Rahayu',
-            'email'    => 'siti@security.local',
-            'password' => Hash::make('password'),
-            'role'     => 'user',
-        ]);
-
-        $programmer1 = User::create([
-            'name'     => 'Rizky Pratama',
-            'email'    => 'rizky@security.local',
-            'password' => Hash::make('password'),
-            'role'     => 'programmer',
-        ]);
-
-        $programmer2 = User::create([
-            'name'     => 'Dewi Lestari',
-            'email'    => 'dewi@security.local',
-            'password' => Hash::make('password'),
-            'role'     => 'programmer',
-        ]);
-
-        $programmer3 = User::create([
-            'name'     => 'Andi Wijaya',
-            'email'    => 'andi@security.local',
-            'password' => Hash::make('password'),
-            'role'     => 'programmer',
-        ]);
-
         News::create([
-            'title'   => 'MK Ikuti VVIP Program BSSN untuk Penguatan Keamanan Aplikasi',
-            'slug'    => Str::slug('MK Ikuti VVIP Program BSSN untuk Penguatan Keamanan Aplikasi'),
-            'image'   => 'assets/images/banner/landing1.png',
-            'content' => '
+            'title'      => 'MK Ikuti VVIP Program BSSN untuk Penguatan Keamanan Aplikasi',
+            'slug'       => Str::slug('MK Ikuti VVIP Program BSSN untuk Penguatan Keamanan Aplikasi'),
+            'image'      => 'news/NhjtzoaAjkDcjdBvIZzJxqWDaZQ5SHPXjW2Te4zO.png',
+            'created_at' => '2025-09-19 08:00:00',
+            'content'    => '
                 <p>Mahkamah Konstitusi melalui PUSTIK MK berpartisipasi dalam Voluntary Vulnerability Identification and Protection Program (VVIP Program) Tahun 2025 yang diselenggarakan oleh Badan Siber dan Sandi Negara (BSSN). Program ini merupakan inisiatif kolaboratif yang melibatkan instansi pemerintah dan komunitas bug hunter untuk mengidentifikasi serta memperbaiki kerentanan aplikasi secara legal, terstruktur, dan terjadwal.</p>
                 <p><b>Kolaborasi Strategis</b></p>
                 <p>Melalui program ini, MK memperoleh laporan kerentanan lebih awal beserta rekomendasi teknis perbaikan dari komunitas bug hunter. Hasil ini tidak hanya memperkuat keamanan sistem elektronik di lingkungan MK, tetapi juga menegaskan pentingnya kolaborasi antara instansi pemerintah, BSSN, dan komunitas keamanan siber dalam membangun ekosistem digital yang lebih aman.</p>
@@ -82,10 +40,11 @@ class DatabaseSeeder extends Seeder
         ]);
 
         News::create([
-            'title'   => 'Benchmarking Kementerian Agama ke PUSTIK Mahkamah Konstitusi: Penguatan Pengelolaan TIK dan CSIRT',
-            'slug'    => Str::slug('Benchmarking Kementerian Agama ke PUSTIK Mahkamah Konstitusi: Penguatan Pengelolaan TIK dan CSIRT'),
-            'image'   => 'assets/images/banner/landing2.jpg',
-            'content' => '
+            'title'      => 'Benchmarking Kementerian Agama ke PUSTIK Mahkamah Konstitusi: Penguatan Pengelolaan TIK dan CSIRT',
+            'slug'       => Str::slug('Benchmarking Kementerian Agama ke PUSTIK Mahkamah Konstitusi: Penguatan Pengelolaan TIK dan CSIRT'),
+            'image'      => 'news/KsB2bZXrTYYPpnOi5rwDPrr5yGSF4TL7t0UWZuwA.jpg',
+            'created_at' => '2025-10-05 09:00:00',
+            'content'    => '
                 <p>Pusat Data dan Teknologi Informasi Kementerian Agama melakukan kunjungan benchmarking ke Pusat Teknologi Informasi dan Komunikasi (PUSTIK) Mahkamah Konstitusi. Kegiatan ini bertujuan untuk memperkuat pengelolaan Teknologi Informasi dan Komunikasi (TIK) sekaligus menggali pengalaman MK dalam membangun sistem keamanan siber melalui MK-CSIRT.</p>
                 <p><b>Fokus Benchmarking</b></p>
                 <p>Dalam agenda kunjungan, tim Kementerian Agama berdiskusi langsung terkait tata kelola TIK di MK, mencakup pengelolaan Data Center, NOC, SOC, Internet dan Jaringan, aplikasi internal, serta layanan helpdesk. PUSTIK MKRI juga memaparkan strategi transformasi digital, mulai dari digitalisasi layanan, integrasi kecerdasan buatan (AI), hingga penguatan keamanan siber melalui IDS, EDR, penetration testing, dan threat hunting.</p>
@@ -99,10 +58,11 @@ class DatabaseSeeder extends Seeder
         ]);
 
         News::create([
-            'title'   => 'MK Hadiri Seminar Internasional "Cybersecurity for Indonesia\'s Public Sector"',
-            'slug'    => Str::slug('MK Hadiri Seminar Internasional Cybersecurity for Indonesias Public Sector'),
-            'image'   => 'assets/images/banner/landing3.png',
-            'content' => '
+            'title'      => 'MK Hadiri Seminar Internasional "Cybersecurity for Indonesia\'s Public Sector"',
+            'slug'       => Str::slug('MK Hadiri Seminar Internasional Cybersecurity for Indonesias Public Sector'),
+            'image'      => 'news/EE26wrgmGLBKeN5DrZbeR0oCywyHIm1svIvmIjdF.png',
+            'created_at' => '2025-11-12 10:00:00',
+            'content'    => '
                 <p>Mahkamah Konstitusi melalui Pusat Teknologi Informasi dan Komunikasi (PUSTIK MK) menghadiri seminar internasional bertajuk "Cybersecurity for Indonesia\'s Public Sector: Securing Indonesia\'s Digital Economy & Public Services" yang diselenggarakan oleh Kedutaan Besar Amerika Serikat bekerja sama dengan Fortinet di Hotel Fairmont Jakarta.</p>
                 <p><b>Peserta dari MK</b></p>
                 <p>Dalam kegiatan ini, MK diwakili oleh Nanang Subekti (Kepala Pusat TIK) dan Rico Setyawan (Penelaah Teknis Kebijakan).</p>
@@ -113,6 +73,54 @@ class DatabaseSeeder extends Seeder
                 <p><b>Penutup</b></p>
                 <p>Partisipasi MK dalam forum internasional ini menjadi bagian penting dari upaya memperkuat wawasan dan jejaring dalam bidang keamanan siber, khususnya di sektor publik. Melalui kolaborasi dengan pemangku kepentingan global, MK berkomitmen untuk terus meningkatkan resiliensi siber dalam mendukung penyelenggaraan layanan publik yang aman dan andal.</p>
             ',
+        ]);
+
+        PedomanTeknis::insert([
+            [
+                'category'   => 'Insiden',
+                'platform'   => 'Web',
+                'icon'       => '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20"/><path d="M12 2a15 15 0 0 0 0 20"/></svg>',
+                'title'      => 'Panduan Penanganan Insiden Web Defacement',
+                'file_path'  => 'pedoman/hBuDjoR727zVgtmSNe30OXRpVkv80pDPin2VnPrD.pdf',
+                'created_at' => '2025-01-10 08:00:00',
+                'updated_at' => '2025-01-10 08:00:00',
+            ],
+            [
+                'category'   => 'Serangan',
+                'platform'   => 'Database',
+                'icon'       => '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v6c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 11v6c0 1.7 4 3 9 3s9-1.3 9-3v-6"/></svg>',
+                'title'      => 'Panduan Penanganan Insiden Serangan SQL Injection',
+                'file_path'  => 'pedoman/KLFM0QyQkYuGqjxAPWsSURwdpgeZgP0TQik5vngO.pdf',
+                'created_at' => '2025-02-14 08:00:00',
+                'updated_at' => '2025-02-14 08:00:00',
+            ],
+            [
+                'category'   => 'Serangan',
+                'platform'   => 'Email',
+                'icon'       => '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>',
+                'title'      => 'Panduan Penanganan Insiden Serangan Phishing',
+                'file_path'  => 'pedoman/G40qVKy5kCt9UCCnHCaJ8zHHckc4FThCdp5mPegv.pdf',
+                'created_at' => '2025-03-20 08:00:00',
+                'updated_at' => '2025-03-20 08:00:00',
+            ],
+            [
+                'category'   => 'Serangan',
+                'platform'   => 'Jaringan',
+                'icon'       => '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1"/><circle cx="7" cy="17" r="1"/></svg>',
+                'title'      => 'Panduan Penanganan Insiden Serangan DDoS',
+                'file_path'  => 'pedoman/2WI9GM7OmZ9s4RpgY2wQkyTHCBNQ66b9Wyr7NjuI.pdf',
+                'created_at' => '2025-04-08 08:00:00',
+                'updated_at' => '2025-04-08 08:00:00',
+            ],
+            [
+                'category'   => 'Ancaman',
+                'platform'   => 'Sistem',
+                'icon'       => '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="1"/></svg>',
+                'title'      => 'Panduan Penanganan Insiden Malware',
+                'file_path'  => 'pedoman/kYi3SBdg6AR5ETkISKaYDLfiSXQBFGH9Hw1jNutX.pdf',
+                'created_at' => '2025-05-15 08:00:00',
+                'updated_at' => '2025-05-15 08:00:00',
+            ],
         ]);
     }
 }

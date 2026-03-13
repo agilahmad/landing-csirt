@@ -34,5 +34,8 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+   'csirt' => [
+        'api_key' => env('CSIRT_API_KEY'),
+    ],
 
 ];

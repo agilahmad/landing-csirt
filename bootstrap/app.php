@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\ApiKeyMiddleware;
 use App\Http\Middleware\ForceHttps;
 use App\Http\Middleware\SecurityHeader;
 use Illuminate\Foundation\Application;
@@ -18,9 +20,14 @@ return Application::configure(basePath: dirname(__DIR__))
         
         $middleware->web(append: [SecurityHeader::class]);
 
-        $middleware->alias(['throttle.login' => ThrottleRequests::class]);
+        $middleware->alias([
+            'throttle.login' => ThrottleRequests::class, 
+             'api.key' => ApiKeyMiddleware::class,
+            'admin' => AdminMiddleware::class]);
 
         $middleware->web(append: [ForceHttps::class]);
+
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

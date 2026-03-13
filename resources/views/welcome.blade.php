@@ -3,279 +3,188 @@
 @section('title', 'CSIRT MKRI')
 
 @push('css')
-<style>
-    .sms-hero-slider {
-        position: relative;
-        width: 100%;
-        height: 100vh;
-        min-height: 560px;
-        overflow: hidden;
-        margin-top: 68px;
-    }
-    .sms-slide { position: absolute; inset: 0; display: flex; align-items: center; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
-    .sms-slide.active { opacity: 1; pointer-events: auto; }
-    .sms-slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
-    .sms-slide-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,30,70,.78) 0%, rgba(10,30,70,.42) 60%, transparent 100%); }
-    .sms-slide-1 .sms-slide-bg { background-image: url('assets/images/banner/landing1.png'); background-color: #0A3272; }
-    .sms-slide-2 .sms-slide-bg { background-image: url('assets/images/banner/landing2.jpg'); background-color: #0C2A50; }
-    .sms-slide-3 .sms-slide-bg { background-image: url('assets/images/banner/landing3.png'); background-color: #082448; }
-    .sms-slide-content { position: relative; z-index: 2; padding: 0 64px; max-width: 680px; animation: smsSlideIn .7s ease both; }
-    @keyframes smsSlideIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-    .sms-slide-title { font-size: clamp(30px, 4.5vw, 58px); font-weight: 800; line-height: 1.1; letter-spacing: -1px; color: #fff; margin-bottom: 18px; }
-    .sms-slide-title span { color: #93C5FD; }
-    .sms-slider-controls { position: absolute; bottom: 36px; left: 64px; z-index: 10; display: flex; align-items: center; gap: 10px; }
-    .sms-slider-dot { width: 8px; height: 8px; border-radius: 100px; background: rgba(255,255,255,.4); border: none; cursor: pointer; transition: all .3s; padding: 0; }
-    .sms-slider-dot.active { width: 28px; background: #fff; }
-    .sms-slider-arrows { position: absolute; bottom: 28px; right: 64px; z-index: 10; display: flex; gap: 8px; }
-    .sms-slider-arr { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .25s; }
-    .sms-slider-arr:hover { background: rgba(255,255,255,.25); }
-    .sms-slider-arr svg { pointer-events: none; }
-
-    .sms-section { padding: 88px 0; background: var(--bg); }
-    .sms-section-w { padding: 88px 0; background: #fff; }
-    .sms-section-tag { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
-    .sms-section-tag::before { content: ''; width: 16px; height: 2px; background: var(--primary); border-radius: 2px; }
-    .sms-section-title { font-size: clamp(24px,3.5vw,40px); font-weight: 800; line-height: 1.12; letter-spacing: -.8px; color: var(--text-dark); margin-bottom: 12px; }
-    .sms-section-desc { font-size: 15px; color: var(--text-muted); line-height: 1.75; }
-
-    .sms-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: #fff; padding: 12px 24px; border-radius: 9px; font-size: 14px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: background .2s, transform .2s, box-shadow .2s; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .sms-btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,.32); color: #fff; }
-    .sms-btn-outline { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--text-mid); padding: 12px 24px; border-radius: 9px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--border); transition: all .25s; }
-    .sms-btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
-
-    .sms-rcf-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-    .sms-rcf-img-wrap { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4/3; background: linear-gradient(135deg, var(--primary-mid) 0%, var(--accent-light) 100%); box-shadow: var(--shadow-xl); }
-    .sms-rcf-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .sms-rcf-img-fallback { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
-    .sms-rcf-img-badge { position: absolute; bottom: 20px; left: 20px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-radius: 14px; padding: 14px 18px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; }
-    .sms-rcf-img-badge-icon { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .sms-rcf-img-badge-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; }
-    .sms-rcf-img-badge-text strong { display: block; font-size: 14px; font-weight: 800; color: var(--text-dark); }
-    .sms-rcf-img-badge-text span { font-size: 11px; color: var(--text-muted); font-weight: 500; }
-    .sms-rcf-content { display: flex; flex-direction: column; gap: 0; }
-
-    .sms-ped-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .sms-ped-grid > *:nth-child(4) { grid-column: 1 / 2; }
-    .sms-ped-grid > *:nth-child(5) { grid-column: 2 / 3; }
-    .sms-ped-link-card { display: flex; flex-direction: column; gap: 20px; background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 24px; text-decoration: none; transition: border-color .25s, box-shadow .25s, transform .25s; }
-    .sms-ped-link-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); transform: translateY(-3px); }
-    .sms-ped-link-top { display: flex; align-items: center; justify-content: space-between; }
-    .sms-ped-link-icon { width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0; background: var(--primary-light); display: flex; align-items: center; justify-content: center; transition: background .25s; }
-    .sms-ped-link-card:hover .sms-ped-link-icon { background: var(--primary); }
-    .sms-ped-link-icon svg { width: 22px; height: 22px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s; }
-    .sms-ped-link-card:hover .sms-ped-link-icon svg { stroke: #fff; }
-    .sms-ped-link-arr { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; transition: all .25s; }
-    .sms-ped-link-arr svg { width: 14px; height: 14px; stroke: var(--text-light); fill: none; stroke-width: 2.5; transition: all .25s; }
-    .sms-ped-link-card:hover .sms-ped-link-arr { background: var(--primary); border-color: var(--primary); transform: rotate(45deg); }
-    .sms-ped-link-card:hover .sms-ped-link-arr svg { stroke: #fff; }
-    .sms-ped-link-tag { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 6px; }
-    .sms-ped-link-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin: 0; line-height: 1.45; transition: color .25s; }
-    .sms-ped-link-card:hover .sms-ped-link-title { color: var(--primary); }
-
-    .sms-news-card { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; overflow: hidden; height: 100%; transition: border-color .25s, box-shadow .25s, transform .25s; }
-    .sms-news-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); transform: translateY(-4px); }
-    .sms-news-img-icon { width: 52px; height: 52px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); }
-    .sms-news-img-icon svg { width: 26px; height: 26px; stroke: var(--primary); fill: none; stroke-width: 1.8; }
-    .sms-news-body { padding: 20px; }
-    .sms-news-title { font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--text-dark); margin-bottom: 8px; }
-    .sms-news-excerpt { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 14px; }
-
-    .sms-con-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .sms-con-card { background: #fff; border: 1.5px solid var(--border); border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; transition: border-color .25s, box-shadow .25s, transform .25s; }
-    .sms-con-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); transform: translateY(-4px); }
-    .sms-con-card-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--primary-light); display: flex; align-items: center; justify-content: center; transition: background .25s; }
-    .sms-con-card:hover .sms-con-card-icon { background: var(--primary); }
-    .sms-con-card-icon svg { width: 24px; height: 24px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s; }
-    .sms-con-card:hover .sms-con-card-icon svg { stroke: #fff; }
-    .sms-con-card-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 5px; }
-    .sms-con-card-value { font-size: 15px; font-weight: 700; color: var(--text-dark); margin: 0; line-height: 1.5; }
-    .sms-con-card-sub { font-size: 12px; color: var(--text-muted); margin: 4px 0 0; }
-
-    .sms-reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
-    .sms-reveal.on { opacity: 1; transform: translateY(0); }
-
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
-    .mb-5 { margin-bottom: 48px; }
-
-    @media (max-width: 991.98px) {
-        .sms-slide-content { padding: 0 32px; }
-        .sms-slider-controls { left: 32px; }
-        .sms-slider-arrows { right: 32px; }
-        .sms-rcf-layout { grid-template-columns: 1fr; }
-        .sms-con-grid { grid-template-columns: 1fr 1fr; }
-        .sms-ped-grid { grid-template-columns: 1fr 1fr; }
-        .sms-ped-grid > *:nth-child(4), .sms-ped-grid > *:nth-child(5) { grid-column: auto; }
-    }
-    @media (max-width: 767.98px) {
-        .sms-section, .sms-section-w { padding: 60px 0; }
-        .sms-hero-slider { height: 92vh; min-height: 500px; }
-        .sms-slide-content { padding: 0 20px; max-width: 100%; }
-        .sms-slide-title { font-size: clamp(26px, 7vw, 40px); }
-        .sms-slider-controls { left: 20px; bottom: 28px; }
-        .sms-slider-arrows { right: 20px; bottom: 24px; }
-        .sms-con-grid { grid-template-columns: 1fr; }
-        .sms-ped-grid { grid-template-columns: 1fr; }
-        .sms-ped-grid > *:nth-child(4), .sms-ped-grid > *:nth-child(5) { grid-column: auto; }
-        .container { padding: 0 20px; }
-    }
-</style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 @endpush
 
 @section('content')
 
-<section id="beranda">
-    <div class="sms-hero-slider" id="smsSlider">
-        <div class="sms-slide sms-slide-1 active">
-            <div class="sms-slide-bg"></div>
-            <div class="sms-slide-overlay"></div>
-            <div class="sms-slide-content">
-                <h1 class="sms-slide-title">MK Ikuti VVIP Program BSSN<br><span>untuk Penguatan &amp; Keamanan Aplikasi</span></h1>
-            </div>
-        </div>
-        <div class="sms-slide sms-slide-2">
-            <div class="sms-slide-bg"></div>
-            <div class="sms-slide-overlay"></div>
-            <div class="sms-slide-content">
-                <h1 class="sms-slide-title">Benchmarking Kementerian Agama ke PUSTIK Mahkamah Konstitusi;<br><span>Penguatan Pengelolaan TIK dan CSIRT</span></h1>
-            </div>
-        </div>
-        <div class="sms-slide sms-slide-3">
-            <div class="sms-slide-bg"></div>
-            <div class="sms-slide-overlay"></div>
-            <div class="sms-slide-content">
-                <h1 class="sms-slide-title">MK Hadiri &amp; Seminar Internasional<br><span>"Cybersecurity for Indonesia's Public Sector"</span></h1>
-            </div>
-        </div>
-        <div class="sms-slider-controls">
-            <button class="sms-slider-dot active" onclick="smsGoTo(0)"></button>
-            <button class="sms-slider-dot" onclick="smsGoTo(1)"></button>
-            <button class="sms-slider-dot" onclick="smsGoTo(2)"></button>
-        </div>
-        <div class="sms-slider-arrows">
-            <button class="sms-slider-arr" onclick="smsPrev()" aria-label="Previous">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
-            </button>
-            <button class="sms-slider-arr" onclick="smsNext()" aria-label="Next">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-            </button>
-        </div>
-    </div>
-</section>
-
-<section id="tentang" class="sms-section">
-    <div class="container">
-        <div class="sms-reveal mb-2">
-            <div style="max-width:640px;">
-                <div class="sms-section-tag">Tentang Kami</div>
-                <h2 class="sms-section-title">MK-CSIRT Mahkamah Konstitusi</h2>
-                <p class="sms-section-desc">Computer Security Insident Response Team (CSIRT), disingkat MK-CSIRT merupakan CSIRT sektor Pemerintahan Pusat yang ditetapkan oleh Sekretaris Jenderal Mahkamah Konstitusi Republik Indonesia (MKRI) dalam Keputusan Nomor 4.1 Tahun 2025 tentang Penetapan Computer Security Insident Response Team Mahkamah Konstitusi.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="rcf" class="sms-section-w">
-    <div class="container">
-        <div class="sms-rcf-layout sms-reveal">
-            <div class="sms-rcf-img-wrap">
-                <img src="{{ asset('assets/images/features-4.svg') }}" alt="RCF Illustration" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                <div class="sms-rcf-img-fallback" style="display:none;position:absolute;inset:0;">
-                    <svg viewBox="0 0 64 64" style="width:80px;height:80px;opacity:.25;stroke:var(--primary);fill:none;stroke-width:1.5"><path d="M32 6L6 16v16c0 14 11 26 26 28 15-2 26-14 26-28V16L32 6z"/><polyline points="22 32 28 38 42 24"/></svg>
-                </div>
-                <div class="sms-rcf-img-badge">
-                    <div class="sms-rcf-img-badge-icon">
-                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    </div>
-                    <div class="sms-rcf-img-badge-text">
-                        <strong>RCF-2350</strong>
-                        <span>Risk Control Framework</span>
-                    </div>
+    <section id="beranda">
+        <div class="sms-hero-slider" id="smsSlider">
+            <div class="sms-slide sms-slide-1 active">
+                <div class="sms-slide-bg"></div>
+                <div class="sms-slide-overlay"></div>
+                <div class="sms-slide-content">
+                    <h1 class="sms-slide-title">MK Ikuti VVIP Program BSSN<br><span>untuk Penguatan &amp; Keamanan
+                            Aplikasi</span></h1>
                 </div>
             </div>
-            <div class="sms-rcf-content">
-                <div class="sms-section-tag">Risk Control Framework</div>
-                <h2 class="sms-section-title">RCF-2350</h2>
-                <p class="sms-section-desc" style="max-width:520px">Informasi dasar mengenai MK-CSIRT dalam bahasa Indonesia, menjelaskan tanggung jawab, layanan, dan cara menghubungi MK-CSIRT.</p>
-                <div style="margin-top:32px;">
-                    <a href="{{ asset('uploads/documents/RFC-2350 TTIS MK CSIRT 2025.pdf') }}" target="_blank" class="sms-btn-primary">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        Unduh Dokumen RCF
+            <div class="sms-slide sms-slide-2">
+                <div class="sms-slide-bg"></div>
+                <div class="sms-slide-overlay"></div>
+                <div class="sms-slide-content">
+                    <h1 class="sms-slide-title">Benchmarking Kementerian Agama ke PUSTIK Mahkamah
+                        Konstitusi;<br><span>Penguatan Pengelolaan TIK dan CSIRT</span></h1>
+                </div>
+            </div>
+            <div class="sms-slide sms-slide-3">
+                <div class="sms-slide-bg"></div>
+                <div class="sms-slide-overlay"></div>
+                <div class="sms-slide-content">
+                    <h1 class="sms-slide-title">MK Hadiri &amp; Seminar Internasional<br><span>"Cybersecurity for
+                            Indonesia's Public Sector"</span></h1>
+                </div>
+            </div>
+            <div class="sms-slider-controls">
+                <button class="sms-slider-dot active" onclick="smsGoTo(0)"></button>
+                <button class="sms-slider-dot" onclick="smsGoTo(1)"></button>
+                <button class="sms-slider-dot" onclick="smsGoTo(2)"></button>
+            </div>
+            <div class="sms-slider-arrows">
+                <button class="sms-slider-arr" onclick="smsPrev()" aria-label="Previous">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+                <button class="sms-slider-arr" onclick="smsNext()" aria-label="Next">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="sms-section">
+        <div class="container">
+            <div class="sms-reveal mb-2">
+                <div style="max-width:640px;">
+                    <div class="sms-section-tag">Tentang Kami</div>
+                    <h2 class="sms-section-title">MK-CSIRT Mahkamah Konstitusi</h2>
+                    <p class="sms-section-desc">Computer Security Insident Response Team (CSIRT), disingkat MK-CSIRT
+                        merupakan CSIRT sektor Pemerintahan Pusat yang ditetapkan oleh Sekretaris Jenderal Mahkamah
+                        Konstitusi Republik Indonesia (MKRI) dalam Keputusan Nomor 4.1 Tahun 2025 tentang Penetapan Computer
+                        Security Insident Response Team Mahkamah Konstitusi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rcf" class="sms-section-w">
+        <div class="container">
+            <div class="sms-rcf-layout sms-reveal">
+                <div class="sms-rcf-img-wrap">
+                    <img src="{{ asset('assets/images/features-4.svg') }}" alt="RCF Illustration"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                    <div class="sms-rcf-img-fallback" style="display:none;position:absolute;inset:0;">
+                        <svg viewBox="0 0 64 64"
+                            style="width:80px;height:80px;opacity:.25;stroke:var(--primary);fill:none;stroke-width:1.5">
+                            <path d="M32 6L6 16v16c0 14 11 26 26 28 15-2 26-14 26-28V16L32 6z" />
+                            <polyline points="22 32 28 38 42 24" />
+                        </svg>
+                    </div>
+                    <div class="sms-rcf-img-badge">
+                        <div class="sms-rcf-img-badge-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <div class="sms-rcf-img-badge-text">
+                            <strong>RCF-2350</strong>
+                            <span>Risk Control Framework</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sms-rcf-content">
+                    <div class="sms-section-tag">Risk Control Framework</div>
+                    <h2 class="sms-section-title">RCF-2350</h2>
+                    <p class="sms-section-desc" style="max-width:520px">Informasi dasar mengenai MK-CSIRT dalam bahasa
+                        Indonesia, menjelaskan tanggung jawab, layanan, dan cara menghubungi MK-CSIRT.</p>
+                    <div style="margin-top:32px;">
+                        <a href="{{ asset('uploads/documents/RFC-2350 TTIS MK CSIRT 2025.pdf') }}" target="_blank"
+                            class="sms-btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Unduh Dokumen RCF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pedoman" class="sms-section">
+        <div class="container">
+            <div class="sms-reveal mb-5">
+                <div class="sms-section-tag">Pedoman Teknis</div>
+                <h2 class="sms-section-title">Panduan Pedoman Teknis</h2>
+                <p class="sms-section-desc" style="max-width:520px">Dokumen panduan teknis penanganan insiden keamanan siber
+                    sebagai acuan dalam proses identifikasi, mitigasi, dan pemulihan insiden.</p>
+            </div>
+            <div class="sms-ped-grid sms-reveal">
+                @foreach ($pedoman ?? [] as $item)
+                    <a href="{{ asset('storage/' . $item->file_path) }}" target="_blank" class="sms-ped-link-card">
+                        <div class="sms-ped-link-top">
+                            <div class="sms-ped-link-icon">
+                                <svg viewBox="0 0 24 24">{!! $item->icon !!}</svg>
+                            </div>
+                            <div class="sms-ped-link-arr"><svg viewBox="0 0 24 24">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg></div>
+                        </div>
+                        <div>
+                            <div class="sms-ped-link-tag">{{ $item->category }} · {{ $item->platform }}</div>
+                            <h3 class="sms-ped-link-title">{{ $item->title }}</h3>
+                        </div>
                     </a>
-                </div>
+                @endforeach
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="pedoman" class="sms-section">
+   <section id="berita" class="sms-section-w">
     <div class="container">
-        <div class="sms-reveal mb-5">
-            <div class="sms-section-tag">Pedoman Teknis</div>
-            <h2 class="sms-section-title">Panduan Pedoman Teknis</h2>
-            <p class="sms-section-desc" style="max-width:520px">Dokumen panduan teknis penanganan insiden keamanan siber sebagai acuan dalam proses identifikasi, mitigasi, dan pemulihan insiden.</p>
-        </div>
-        <div class="sms-ped-grid sms-reveal">
-            <a href="{{ asset('uploads/documents/Panduan-Penanganan-Insiden-Web-Defacement.pdf') }}" target="_blank" class="sms-ped-link-card">
-                <div class="sms-ped-link-top">
-                    <div class="sms-ped-link-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20"/><path d="M12 2a15 15 0 0 0 0 20"/></svg></div>
-                    <div class="sms-ped-link-arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-                </div>
-                <div><div class="sms-ped-link-tag">Insiden · Web</div><h3 class="sms-ped-link-title">Panduan Penanganan Insiden Web Defacement</h3></div>
-            </a>
-            <a href="{{ asset('uploads/documents/Panduan-Penanganan-Insiden-Serangan-SQL-Injection.pdf') }}" target="_blank" class="sms-ped-link-card">
-                <div class="sms-ped-link-top">
-                    <div class="sms-ped-link-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v6c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 11v6c0 1.7 4 3 9 3s9-1.3 9-3v-6"/></svg></div>
-                    <div class="sms-ped-link-arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-                </div>
-                <div><div class="sms-ped-link-tag">Serangan · Database</div><h3 class="sms-ped-link-title">Panduan Penanganan Insiden Serangan SQL Injection</h3></div>
-            </a>
-            <a href="{{ asset('uploads/documents/Panduan-Penanganan-Insiden-Serangan-Phishing.pdf') }}" target="_blank" class="sms-ped-link-card">
-                <div class="sms-ped-link-top">
-                    <div class="sms-ped-link-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></div>
-                    <div class="sms-ped-link-arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-                </div>
-                <div><div class="sms-ped-link-tag">Serangan · Email</div><h3 class="sms-ped-link-title">Panduan Penanganan Insiden Serangan Phishing</h3></div>
-            </a>
-            <a href="{{ asset('uploads/documents/Panduan-Penanganan-Insiden-Serangan-DDoS.pdf') }}" target="_blank" class="sms-ped-link-card">
-                <div class="sms-ped-link-top">
-                    <div class="sms-ped-link-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1"/><circle cx="7" cy="17" r="1"/></svg></div>
-                    <div class="sms-ped-link-arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-                </div>
-                <div><div class="sms-ped-link-tag">Serangan · Jaringan</div><h3 class="sms-ped-link-title">Panduan Penanganan Insiden Serangan DDoS</h3></div>
-            </a>
-            <a href="{{ asset('uploads/documents/Panduan-Penanganan-Insiden-Malware.pdf') }}" target="_blank" class="sms-ped-link-card">
-                <div class="sms-ped-link-top">
-                    <div class="sms-ped-link-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="1"/></svg></div>
-                    <div class="sms-ped-link-arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-                </div>
-                <div><div class="sms-ped-link-tag">Ancaman · Sistem</div><h3 class="sms-ped-link-title">Panduan Penanganan Insiden Malware</h3></div>
-            </a>
-        </div>
-    </div>
-</section>
-
-<section id="berita" class="sms-section-w">
-    <div class="container">
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:48px;" class="sms-reveal">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:48px;"
+            class="sms-reveal">
             <div>
                 <div class="sms-section-tag">Berita</div>
                 <h2 class="sms-section-title" style="margin-bottom:0;">Update Terkini</h2>
             </div>
+            @if ($news->count() > 0)
+                <a href="{{ route('news.index') }}" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--primary);text-decoration:none;">
+                    Lihat Semua
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            @endif
         </div>
         @if ($news->count() > 0)
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;" class="sms-reveal">
+            <div class="sms-news-grid sms-reveal">
                 @foreach ($news as $item)
-                    <a href="{{ route('news.show', $item->slug) }}" class="sms-news-card" style="text-decoration:none;display:flex;flex-direction:column;">
+                    <a href="{{ route('news.show', $item->slug) }}" class="sms-news-card">
                         @if ($item->image)
-                            <img src="{{ $item->image }}" alt="{{ $item->title }}" style="width:100%;height:180px;object-fit:cover;display:block;">
+                            <img class="sms-news-thumb" src="{{ Storage::url($item->image) }}"
+                                alt="{{ $item->title }}">
                         @else
-                            <div style="height:180px;background:linear-gradient(135deg,var(--primary-light),var(--accent-light));display:flex;align-items:center;justify-content:center;">
+                            <div class="sms-news-thumb-placeholder">
                                 <div class="sms-news-img-icon">
-                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                        <line x1="16" y1="13" x2="8" y2="13" />
+                                        <line x1="16" y1="17" x2="8" y2="17" />
+                                    </svg>
                                 </div>
                             </div>
                         @endif
-                        <div class="sms-news-body" style="flex:1;">
+                        <div class="sms-news-body">
                             <div class="sms-news-title">{{ $item->title }}</div>
                             <p class="sms-news-excerpt">{{ Str::limit(strip_tags($item->content), 100) }}</p>
                         </div>
@@ -290,63 +199,310 @@
     </div>
 </section>
 
-<section id="hubungi" class="sms-section">
-    <div class="container">
-        <div class="sms-reveal mb-5">
-            <div class="sms-section-tag">Hubungi Kami</div>
-            <h2 class="sms-section-title">Ada Pertanyaan?</h2>
-            <p class="sms-section-desc" style="max-width:480px">Tim kami siap membantu Anda.</p>
+    <section id="laporan" class="sms-section">
+        <div class="container">
+            <div class="sms-report-wrap sms-reveal">
+                <div class="sms-report-info">
+                    <div class="sms-section-tag">Laporan Komunitas</div>
+                    <h2 class="sms-section-title">Laporkan Insiden Keamanan</h2>
+                    <p class="sms-section-desc">Temukan kerentanan atau insiden pada sistem kami? Bantu kami menjaga
+                        keamanan digital Mahkamah Konstitusi dengan melaporkannya.</p>
+                    <div class="sms-report-info-list">
+                        <div class="sms-report-info-item">
+                            <div class="sms-report-info-item-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg>
+                            </div>
+                            <div class="sms-report-info-item-text">
+                                <strong>Responsible Disclosure</strong>
+                                <span>Laporan Anda akan ditangani secara profesional dan konfidensial sesuai kebijakan
+                                    MK-CSIRT.</span>
+                            </div>
+                        </div>
+                        <div class="sms-report-info-item">
+                            <div class="sms-report-info-item-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                            </div>
+                            <div class="sms-report-info-item-text">
+                                <strong>Respon Cepat</strong>
+                                <span>Tim kami akan menindaklanjuti laporan Anda pada waktu
+                                    kerja.</span>
+                            </div>
+                        </div>
+                        <div class="sms-report-info-item">
+                            <div class="sms-report-info-item-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </div>
+                            <div class="sms-report-info-item-text">
+                                <strong>Komunitas Aman</strong>
+                                <span>Bersama-sama kita jaga ekosistem digital peradilan konstitusi yang aman dan
+                                    terpercaya.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sms-report-form-card">
+                    <div style="margin-bottom:28px;">
+                        <h3 style="font-size:18px;font-weight:800;color:var(--text-dark);margin:0 0 6px;">Form Laporan
+                            Insiden</h3>
+                        <p style="font-size:13px;color:var(--text-muted);margin:0;">Isi formulir berikut dengan informasi
+                            yang akurat dan lengkap.</p>
+                    </div>
+
+                    <form action="{{ route('community-report.submit') }}" method="POST" id="reportForm" enctype="multipart/form-data">
+                        @csrf
+
+                        <div class="sms-form-group">
+                            <label class="sms-form-label" for="reporter_name">Nama Pelapor <span>*</span></label>
+                            <input type="text" id="reporter_name" name="reporter_name"
+                                class="sms-form-control @error('reporter_name') is-invalid @enderror"
+                                placeholder="Masukkan nama lengkap Anda" value="{{ old('reporter_name') }}">
+                            @error('reporter_name')
+                                <span class="sms-form-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="sms-form-group">
+                            <label class="sms-form-label" for="application_name">Aplikasi / Sistem Terdampak
+                                <span>*</span></label>
+                            <input type="text" id="application_name" name="application_name"
+                                class="sms-form-control @error('application_name') is-invalid @enderror"
+                                placeholder="Masukkan nama aplikasi" value="{{ old('application_name') }}">
+                            @error('application_name')
+                                <span class="sms-form-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="sms-form-group mb-2">
+                            <label class="sms-form-label">Upload Bukti <span>*</span></label>
+
+                            <span class="upload-hint">
+                                Format: PDF, JPG, JPEG, PNG • Maksimal 5MB
+                            </span>
+
+                            <div class="upload-wrapper">
+                                <button type="button" class="upload-btn"
+                                    onclick="document.getElementById('file_path').click()">
+
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="17 8 12 3 7 8" />
+                                        <line x1="12" y1="3" x2="12" y2="15" />
+                                    </svg>
+
+                                    Pilih File
+                                </button>
+
+                                <span id="file_path_label" class="upload-filename">
+                                    Belum ada file dipilih
+                                </span>
+                            </div>
+
+                            <input type="file" id="file_path" name="file_path" accept=".pdf,.png,.jpg,.jpeg"
+                                class="upload-input @error('file_path') is-invalid @enderror"
+                                onchange="document.getElementById('file_path_label').textContent=this.files.length ? this.files[0].name : 'Belum ada file dipilih'">
+
+                            @error('file_path')
+                                <span class="sms-form-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="sms-form-group" style="margin-bottom:0;">
+                            <label class="sms-form-label" for="vulnerability_name">Nama Kerentanan
+                                <span>*</span></label>
+                            <input type="text" id="vulnerability_name" name="vulnerability_name"
+                                class="sms-form-control @error('vulnerability_name') is-invalid @enderror"
+                                placeholder="cth. XSS, SQLi, IDOR..." value="{{ old('vulnerability_name') }}">
+                            @error('vulnerability_name')
+                                <span class="sms-form-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+
+                        <div class="sms-form-group" style="margin-top:20px;">
+                            <label class="sms-form-label">Tingkat Keparahan <span>*</span></label>
+                            @error('severity')
+                                <span class="sms-form-error">{{ $message }}</span>
+                            @enderror
+                            <div class="sms-severity-grid" style="margin-top:8px;">
+                                @foreach (\App\Enums\Severity::cases() as $sev)
+                                    <div class="sms-severity-opt">
+                                        <input type="radio" id="severity_{{ $sev->value }}" name="severity"
+                                            value="{{ $sev->value }}"
+                                            {{ old('severity') === $sev->value ? 'checked' : '' }}>
+                                        <label class="sms-severity-label" for="severity_{{ $sev->value }}">
+                                            <span
+                                                class="sms-severity-dot sms-severity-dot-{{ strtolower($sev->value) }}"></span>
+                                            {{ $sev->value }}
+                                        </label>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <div style="margin-top:28px;">
+                            <button type="submit" class="sms-btn-primary" style="width:100%;justify-content:center;"
+                                id="reportSubmitBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13" />
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                </svg>
+                                Kirim Laporan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-        <div class="sms-con-grid sms-reveal">
-            <div class="sms-con-card">
-                <div class="sms-con-card-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-                <div>
-                    <div class="sms-con-card-label">Alamat</div>
-                    <p class="sms-con-card-value">Gd. Mahkamah Konstitusi 3 Lantai 8 Jl. Medan Merdeka Barat No.5-6</p>
-                    <p class="sms-con-card-sub">Jakarta Pusat, Indonesia, 10110.</p>
-                </div>
+    </section>
+
+    <section id="hubungi" class="sms-section-w">
+        <div class="container">
+            <div class="sms-reveal mb-5">
+                <div class="sms-section-tag">Hubungi Kami</div>
+                <h2 class="sms-section-title">Ada Pertanyaan?</h2>
+                <p class="sms-section-desc" style="max-width:480px">Tim kami siap membantu Anda.</p>
             </div>
-            <div class="sms-con-card">
-                <div class="sms-con-card-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.32 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.72 16z"/></svg></div>
-                <div>
-                    <div class="sms-con-card-label">Telepon</div>
-                    <p class="sms-con-card-value">+6221 23529000</p>
+            <div class="sms-con-grid sms-reveal">
+                <div class="sms-con-card">
+                    <div class="sms-con-card-icon"><svg viewBox="0 0 24 24">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg></div>
+                    <div>
+                        <div class="sms-con-card-label">Alamat</div>
+                        <p class="sms-con-card-value">Gd. Mahkamah Konstitusi 3 Lantai 8 Jl. Medan Merdeka Barat No.5-6</p>
+                        <p class="sms-con-card-sub">Jakarta Pusat, Indonesia, 10110.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="sms-con-card">
-                <div class="sms-con-card-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-                <div>
-                    <div class="sms-con-card-label">Email</div>
-                    <p class="sms-con-card-value">csirt@mkri.id</p>
+                <div class="sms-con-card">
+                    <div class="sms-con-card-icon"><svg viewBox="0 0 24 24">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.32 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.72 16z" />
+                        </svg></div>
+                    <div>
+                        <div class="sms-con-card-label">Telepon</div>
+                        <p class="sms-con-card-value">+6221 23529000</p>
+                    </div>
+                </div>
+                <div class="sms-con-card">
+                    <div class="sms-con-card-icon"><svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg></div>
+                    <div>
+                        <div class="sms-con-card-label">Email</div>
+                        <p class="sms-con-card-value">csirt@mkri.id</p>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
 @endsection
 
 @push('js')
-<script>
-    var smsIdx = 0, smsTotal = 3, smsTimer;
-    function smsGoTo(n) {
-        var slides = document.querySelectorAll('.sms-slide');
-        var dots = document.querySelectorAll('.sms-slider-dot');
-        slides[smsIdx].classList.remove('active');
-        dots[smsIdx].classList.remove('active');
-        smsIdx = (n + smsTotal) % smsTotal;
-        slides[smsIdx].classList.add('active');
-        dots[smsIdx].classList.add('active');
-    }
-    function smsNext() { smsGoTo(smsIdx + 1); smsResetTimer(); }
-    function smsPrev() { smsGoTo(smsIdx - 1); smsResetTimer(); }
-    function smsResetTimer() { clearInterval(smsTimer); smsTimer = setInterval(smsNext, 6000); }
-    smsResetTimer();
-    window.addEventListener('scroll', function () {
-        document.querySelectorAll('.sms-reveal').forEach(function (el) {
-            if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('on');
+    <script>
+        var smsIdx = 0,
+            smsTotal = 3,
+            smsTimer;
+
+        function smsGoTo(n) {
+            var slides = document.querySelectorAll('.sms-slide');
+            var dots = document.querySelectorAll('.sms-slider-dot');
+            slides[smsIdx].classList.remove('active');
+            dots[smsIdx].classList.remove('active');
+            smsIdx = (n + smsTotal) % smsTotal;
+            slides[smsIdx].classList.add('active');
+            dots[smsIdx].classList.add('active');
+        }
+
+        function smsNext() {
+            smsGoTo(smsIdx + 1);
+            smsResetTimer();
+        }
+
+        function smsPrev() {
+            smsGoTo(smsIdx - 1);
+            smsResetTimer();
+        }
+
+        function smsResetTimer() {
+            clearInterval(smsTimer);
+            smsTimer = setInterval(smsNext, 6000);
+        }
+        smsResetTimer();
+
+        window.addEventListener('scroll', function() {
+            document.querySelectorAll('.sms-reveal').forEach(function(el) {
+                if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('on');
+            });
         });
-    });
-    window.dispatchEvent(new Event('scroll'));
-</script>
+        window.dispatchEvent(new Event('scroll'));
+
+        document.getElementById('reportForm').addEventListener('submit', function() {
+            var btn = document.getElementById('reportSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML =
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Mengirim...';
+        });
+
+        document.getElementById('reportForm').addEventListener('submit', function() {
+            var btn = document.getElementById('reportSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML =
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Mengirim...';
+        });
+
+        @if (session('report_success'))
+            Swal.fire({
+                icon: 'success',
+                title: 'Laporan Terkirim!',
+                text: 'Terima kasih. Tim MK-CSIRT akan segera menindaklanjuti laporan Anda.',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#2563EB',
+            });
+        @endif
+
+        @php $formError = $errors->first('form'); @endphp
+        @if ($formError)
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal Mengirim',
+                text: '{{ $formError }}',
+                confirmButtonText: 'Coba Lagi',
+                confirmButtonColor: '#2563EB',
+            });
+        @endif
+
+        @if ($errors->any() && !$errors->has('form'))
+            Swal.fire({
+                icon: 'warning',
+                title: 'Periksa Kembali',
+                text: 'Terdapat kesalahan pada formulir. Silakan periksa kembali isian Anda.',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#2563EB',
+            });
+        @endif
+    </script>
+    <style>
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+    </style>
 @endpush

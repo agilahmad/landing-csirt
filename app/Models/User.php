@@ -49,21 +49,10 @@ class User extends Authenticatable
     public function isAdmin(): bool{
         return $this->role === Role::Admin;
     }
-    public function isProgrammer(): bool{
-        return $this->role === Role::Programmer;
-    }
+  
     public function isUser(): bool{
         return $this->role === Role::User;
     }
-
-    public function applications(): HasMany{
-        return $this->hasMany(Application::class);
-    }
-
-    public function pentestsCreated(): HasMany{
-        return $this->hasMany(Pentest::class, 'created_by');
-    }
-
     public function incidentsPic(): HasMany{
         return $this->hasMany(Incident::class, 'pic_id');
     }

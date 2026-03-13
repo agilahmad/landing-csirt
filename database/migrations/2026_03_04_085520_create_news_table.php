@@ -18,7 +18,6 @@ return new class extends Migration
             $table->string('image')->nullable();
             $table->longText('content');
             $table->timestamps();
-
             $table->index('slug');
         });
     }
