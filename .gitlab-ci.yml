@@ -6,8 +6,8 @@ deploy:
   before_script:
     - hostname
     - echo "Deploy ke server"- echo "Checking variables..."
-    - echo "User: $SERVER_USER"
-    - echo "IP: $SERVER_IP"
+    - echo $SERVER_USER
+    - echo $SERVER_IP
     # Create SSH key file from variable
     - echo "$SSH_PRIVATE_KEY" > /tmp/ssh_key
     - chmod 400 /tmp/ssh_key
