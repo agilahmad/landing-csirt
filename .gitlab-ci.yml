@@ -20,5 +20,5 @@ deploy:
     # Clean up SSH key file
     - rm -f /tmp/ssh_key
   only:
-    - main
+    - migrate-project
 #   when: manual
