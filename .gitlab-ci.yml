@@ -8,7 +8,6 @@ deploy:
     - echo "Deploy ke server"- echo "Checking variables..."
     - echo $SERVER_USER
     - echo $SERVER_IP
-    - chmod 700 /tmp
     - printf "%s" "$SSH_PRIVATE_KEY" > /tmp/ssh_key
     - chmod 400 /tmp/ssh_key
     - ssh -o StrictHostKeyChecking=no -i /tmp/ssh_key $SERVER_USER@$SERVER_IP "echo 'Koneksi Berhasil'"
