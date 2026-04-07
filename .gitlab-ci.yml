@@ -5,12 +5,12 @@ deploy:
   stage: deploy
   before_script:
     - hostname
-    - echo "Deploy ke server"- echo "Checking variables..."
-    - echo $SERVER_USER
-    - echo $SERVER_IP
-    - printf "%s" "$SSH_PRIVATE_KEY" > /tmp/ssh_key
+    - echo "mulai deploy ke server Production ($SERVER_IP)"
+    # Create SSH key file from variable
+    - echo "$SSH_PRIVATE_KEY" > /tmp/ssh_key
     - chmod 400 /tmp/ssh_key
-    - ssh -o StrictHostKeyChecking=no -i /tmp/ssh_key $SERVER_USER@$SERVER_IP "echo 'Koneksi Berhasil'"
+    # Test SSH connection
+    - ssh -o StrictHostKeyChecking=no -i /tmp/ssh_key $SERVER_USER@$SERVER_IP "echo 'SSH connection successful'"
   script:
     - ssh -o StrictHostKeyChecking=no -i /tmp/ssh_key $SERVER_USER@$SERVER_IP "docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin <<<$CI_REGISTRY_PASSWORD"
     - ssh -o StrictHostKeyChecking=no -i /tmp/ssh_key $SERVER_USER@$SERVER_IP "cd /apps/www/csirt/landing-csirt/ && git reset --hard HEAD"
