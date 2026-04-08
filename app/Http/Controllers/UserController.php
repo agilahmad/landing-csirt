@@ -54,6 +54,9 @@ class UserController extends Controller
             'name'     => 'required|string|max:255',
             'email'    => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
             'role'     => ['required', Rule::enum(Role::class)],
+
+            'current_password' => ['nullable', 'required_with:password', 'current_password'],
+
             'password' => ['nullable', 'confirmed', Password::defaults()],
         ]);
 

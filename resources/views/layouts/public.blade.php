@@ -355,7 +355,7 @@
             <li><a href="{{ request()->is('/') ? '#hubungi' : '/#hubungi' }}">Hubungi Kami</a></li>
             <li><a href="{{ request()->is('/') ? '#laporan' : '/#laporan' }}">Laporkan Kerentanan</a></li>
         </ul>
-        
+
         <button class="sms-hamburger" id="smsHbg" onclick="smsToggle()" aria-label="Menu">
             <span></span><span></span><span></span>
         </button>
@@ -370,12 +370,6 @@
     <a href="{{ request()->is('/') ? '#berita' : '/#berita' }}" onclick="smsClose()">Berita</a>
     <a href="{{ request()->is('/') ? '#hubungi' : '/#hubungi' }}" onclick="smsClose()">Hubungi Kami</a>
     <a href="{{ request()->is('/') ? '#laporan' : '/#laporan' }}" onclick="smsClose()">Laporkan Kerentanan</a>
-    @guest
-        <a href="{{ route('login') }}" onclick="smsClose()" class="sms-mobile-login">Login</a>
-    @endguest
-    @auth
-        <a href="{{ route('admin.dashboard') }}" onclick="smsClose()" class="sms-mobile-login">Dashboard</a>
-    @endauth
 </div>
 
 @yield('content')
