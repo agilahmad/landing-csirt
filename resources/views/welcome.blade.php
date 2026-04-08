@@ -9,50 +9,84 @@
 @section('content')
 
     <section id="beranda">
-        <div class="sms-hero-slider" id="smsSlider">
-            <div class="sms-slide sms-slide-1 active">
-                <div class="sms-slide-bg"></div>
-                <div class="sms-slide-overlay"></div>
-                <div class="sms-slide-content">
-                    <h1 class="sms-slide-title">MK Ikuti VVIP Program BSSN<br><span>untuk Penguatan &amp; Keamanan
-                            Aplikasi</span></h1>
+        <div class="sms-hero-slider {{ $news->isEmpty() ? 'static-mode' : '' }}" id="smsSlider">
+
+            @forelse ($news->take(3) as $index => $item)
+                @php
+                    $words = explode(' ', strip_tags($item->title));
+                    $half = (int) ceil(count($words) / 2);
+                    $line1 = implode(' ', array_slice($words, 0, $half));
+                    $line2 = implode(' ', array_slice($words, $half));
+                @endphp
+
+                <div class="sms-slide {{ $index === 0 ? 'active' : '' }}">
+                    <div class="sms-slide-bg"
+                        @if ($item->image) style="background-image: url('{{ Storage::url($item->image) }}');" @endif>
+                    </div>
+
+                    <div class="sms-slide-overlay"></div>
+
+                    <div class="sms-slide-content">
+                        <h1 class="sms-slide-title">
+                            {{ $line1 }}<br>
+                            <span>{{ $line2 }}</span>
+                        </h1>
+                    </div>
                 </div>
-            </div>
-            <div class="sms-slide sms-slide-2">
-                <div class="sms-slide-bg"></div>
-                <div class="sms-slide-overlay"></div>
-                <div class="sms-slide-content">
-                    <h1 class="sms-slide-title">Benchmarking Kementerian Agama ke PUSTIK Mahkamah
-                        Konstitusi;<br><span>Penguatan Pengelolaan TIK dan CSIRT</span></h1>
+
+            @empty
+
+                <div class="sms-slide active sms-slide-1">
+                    <div class="sms-slide-bg"></div>
+                    <div class="sms-slide-overlay"></div>
+
+                    <div class="sms-slide-content">
+                        <h1 class="sms-slide-title">
+                            Selamat Datang<br>
+                            <span>di Portal Resmi MK CSIRT</span>
+                        </h1>
+                    </div>
                 </div>
-            </div>
-            <div class="sms-slide sms-slide-3">
-                <div class="sms-slide-bg"></div>
-                <div class="sms-slide-overlay"></div>
-                <div class="sms-slide-content">
-                    <h1 class="sms-slide-title">MK Hadiri &amp; Seminar Internasional<br><span>"Cybersecurity for
-                            Indonesia's Public Sector"</span></h1>
+            @endforelse
+
+            @if ($news->isNotEmpty())
+
+                <div class="sms-slider-controls">
+                    @foreach ($news->take(3) as $i => $item)
+                        <button class="sms-slider-dot {{ $i === 0 ? 'active' : '' }}"
+                            onclick="smsGoTo({{ $i }})">
+                        </button>
+                    @endforeach
                 </div>
-            </div>
-            <div class="sms-slider-controls">
-                <button class="sms-slider-dot active" onclick="smsGoTo(0)"></button>
-                <button class="sms-slider-dot" onclick="smsGoTo(1)"></button>
-                <button class="sms-slider-dot" onclick="smsGoTo(2)"></button>
-            </div>
-            <div class="sms-slider-arrows">
-                <button class="sms-slider-arr" onclick="smsPrev()" aria-label="Previous">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <path d="M15 18l-6-6 6-6" />
-                    </svg>
-                </button>
-                <button class="sms-slider-arr" onclick="smsNext()" aria-label="Next">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <path d="M9 18l6-6-6-6" />
-                    </svg>
-                </button>
-            </div>
+
+                <div class="sms-slider-arrows">
+
+                    <button class="sms-slider-arr" onclick="smsPrev()" aria-label="Previous">
+
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+
+                            <path d="M15 18l-6-6 6-6" />
+
+                        </svg>
+
+                    </button>
+
+                    <button class="sms-slider-arr" onclick="smsNext()" aria-label="Next">
+
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+
+                            <path d="M9 18l6-6-6-6" />
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            @endif
+
         </div>
     </section>
 

@@ -191,41 +191,62 @@
                     </div>
                 </div>
                 <div class="adm-card-body">
-                    <div class="pw-section">
-                        <div class="pw-section-label">Opsional — kosongkan jika tidak ingin mengubah</div>
-                        <div class="pw-row">
-                            <div class="adm-form-group" style="margin-bottom: 0;">
-                                <label class="adm-form-label" for="current_password">Password Sebelumnya</label>
+                        <div class="pw-section">
+                            <div class="pw-section-label">Opsional — kosongkan jika tidak ingin mengubah</div>
+
+                            <div class="adm-form-group mb-4">
+                                <label class="adm-form-label" for="password">Password Sebelumnya</label>
                                 <div class="pw-field-wrap">
-                                    <input type="password" id="current_password" name="current_password" class="adm-form-control @error('current_password') is-invalid @enderror" placeholder="Masukkan password saat ini">
+                                    <input type="password" id="current_password" name="current_password"
+                                        class="adm-form-control @error('current_password') is-invalid @enderror"
+                                        placeholder="Konfirmasi Password Saat Ini">
                                     <button type="button" class="pw-toggle" onclick="togglePw('current_password', 'eyeA')">
-                                        <svg id="eyeA" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        <svg id="eyeA" viewBox="0 0 24 24">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
                                     </button>
                                 </div>
-                                @error('current_password')<span class="adm-form-error">{{ $message }}</span>@enderror
+                                @error('password')
+                                    <span class="adm-form-error">{{ $message }}</span>
+                                @enderror
                             </div>
-                            <div class="adm-form-group" style="margin-bottom: 0;">
-                                <label class="adm-form-label" for="password">Password Baru</label>
-                                <div class="pw-field-wrap">
-                                    <input type="password" id="password" name="password" class="adm-form-control @error('password') is-invalid @enderror" placeholder="Minimal 8 karakter">
-                                    <button type="button" class="pw-toggle" onclick="togglePw('password', 'eyeB')">
-                                        <svg id="eyeB" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                                    </button>
+
+                            <div class="pw-row">
+                                <div class="adm-form-group" style="margin-bottom: 0;">
+                                    <label class="adm-form-label" for="password">Password Baru</label>
+                                    <div class="pw-field-wrap">
+                                        <input type="password" id="password" name="password"
+                                            class="adm-form-control @error('password') is-invalid @enderror"
+                                            placeholder="Minimal 8 karakter">
+                                        <button type="button" class="pw-toggle" onclick="togglePw('password', 'eyeA')">
+                                            <svg id="eyeA" viewBox="0 0 24 24">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                                <circle cx="12" cy="12" r="3" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    @error('password')
+                                        <span class="adm-form-error">{{ $message }}</span>
+                                    @enderror
                                 </div>
-                                @error('password')<span class="adm-form-error">{{ $message }}</span>@enderror
-                            </div>
-                            <div class="adm-form-group" style="margin-bottom: 0;">
-                                <label class="adm-form-label" for="password_confirmation">Konfirmasi Password</label>
-                                <div class="pw-field-wrap">
-                                    <input type="password" id="password_confirmation" name="password_confirmation" class="adm-form-control" placeholder="Ulangi password baru">
-                                    <button type="button" class="pw-toggle" onclick="togglePw('password_confirmation', 'eyeC')">
-                                        <svg id="eyeC" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                                    </button>
+                                <div class="adm-form-group" style="margin-bottom: 0;">
+                                    <label class="adm-form-label" for="password_confirmation">Konfirmasi Password</label>
+                                    <div class="pw-field-wrap">
+                                        <input type="password" id="password_confirmation" name="password_confirmation"
+                                            class="adm-form-control" placeholder="Ulangi password baru">
+                                        <button type="button" class="pw-toggle"
+                                            onclick="togglePw('password_confirmation', 'eyeB')">
+                                            <svg id="eyeB" viewBox="0 0 24 24">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                                <circle cx="12" cy="12" r="3" />
+                                            </svg>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
             </div>
 
             <div class="cms-actions">
