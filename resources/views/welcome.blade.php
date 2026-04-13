@@ -126,12 +126,12 @@
                         </div>
                         <div class="sms-rcf-img-badge-text">
                             <strong>RFC-2350</strong>
-                            <span>Risk Control Framework</span>
+                            <span>RFC</span>
                         </div>
                     </div>
                 </div>
                 <div class="sms-rcf-content">
-                    <div class="sms-section-tag">Risk Control Framework</div>
+                    <div class="sms-section-tag">RFC</div>
                     <h2 class="sms-section-title">RFC-2350</h2>
                     <p class="sms-section-desc" style="max-width:520px">Informasi dasar mengenai MK-CSIRT dalam bahasa
                         Indonesia, menjelaskan tanggung jawab, layanan, dan cara menghubungi MK-CSIRT.</p>
