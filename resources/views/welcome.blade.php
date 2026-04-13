@@ -125,14 +125,14 @@
                             </svg>
                         </div>
                         <div class="sms-rcf-img-badge-text">
-                            <strong>RCF-2350</strong>
+                            <strong>RFC-2350</strong>
                             <span>Risk Control Framework</span>
                         </div>
                     </div>
                 </div>
                 <div class="sms-rcf-content">
                     <div class="sms-section-tag">Risk Control Framework</div>
-                    <h2 class="sms-section-title">RCF-2350</h2>
+                    <h2 class="sms-section-title">RFC-2350</h2>
                     <p class="sms-section-desc" style="max-width:520px">Informasi dasar mengenai MK-CSIRT dalam bahasa
                         Indonesia, menjelaskan tanggung jawab, layanan, dan cara menghubungi MK-CSIRT.</p>
                     <div style="margin-top:32px;">
@@ -144,7 +144,7 @@
                                 <polyline points="7 10 12 15 17 10" />
                                 <line x1="12" y1="15" x2="12" y2="3" />
                             </svg>
-                            Unduh Dokumen RCF
+                            Unduh Dokumen RFC
                         </a>
                     </div>
                 </div>
