@@ -19,6 +19,7 @@ class Incident extends Model
         'file_path',
         'application_name',
         'reporter_name',
+        'reporter_email',
         'reporting_date',
         'vulnerability_name',
         'severity',

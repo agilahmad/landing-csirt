@@ -307,6 +307,16 @@
                         </div>
 
                         <div class="sms-form-group">
+                            <label class="sms-form-label" for="reporter_email">Email Pelapor <span>*</span></label>
+                            <input type="email" id="reporter_email" name="reporter_email"
+                                class="sms-form-control @error('reporter_email') is-invalid @enderror"
+                                placeholder="Masukkan Email Anda" value="{{ old('reporter_email') }}">
+                            @error('reporter_email')
+                                <span class="sms-form-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="sms-form-group">
                             <label class="sms-form-label" for="application_name">Aplikasi / Sistem Terdampak
                                 <span>*</span></label>
                             <input type="text" id="application_name" name="application_name"

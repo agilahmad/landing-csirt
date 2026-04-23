@@ -41,6 +41,7 @@ class LandingController extends Controller
     {
         $request->validate([
             'reporter_name'      => ['required', 'string', 'max:255'],
+            'reporter_email'     => ['required', 'email', 'max:255'],
             'application_name'   => ['required', 'string', 'max:255'],
             'vulnerability_name' => ['required', 'string', 'max:255'],
             'severity'           => ['required', 'string', Rule::in(array_column(Severity::cases(), 'value'))],
@@ -57,6 +58,7 @@ class LandingController extends Controller
         Incident::create([
             'type'               => IncidentType::LaporanMasyarakat->value,
             'reporter_name'      => $request->input('reporter_name'),
+            'reporter_email'     => $request->input('reporter_email'),
             'application_name'   => $request->input('application_name'),
             'vulnerability_name' => $request->input('vulnerability_name'),
             'severity'           => $request->input('severity'),

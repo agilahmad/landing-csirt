@@ -349,7 +349,7 @@
         <ul class="sms-nav-list">
             <li><a href="/" class="{{ request()->is('/') ? 'active' : '' }}">Beranda</a></li>
             <li><a href="{{ request()->is('/') ? '#tentang' : '/#tentang' }}">Tentang</a></li>
-            <li><a href="{{ request()->is('/') ? '#rcf' : '/#rcf' }}">RCF-2350</a></li>
+            <li><a href="{{ request()->is('/') ? '#rcf' : '/#rcf' }}">RFC-2350</a></li>
             <li><a href="{{ request()->is('/') ? '#pedoman' : '/#pedoman' }}">Panduan Pedoman Teknis</a></li>
             <li><a href="{{ request()->is('/') ? '#berita' : '/#berita' }}" class="{{ request()->routeIs('news.*') ? 'active' : '' }}">Berita</a></li>
             <li><a href="{{ request()->is('/') ? '#hubungi' : '/#hubungi' }}">Hubungi Kami</a></li>
